@@ -1,5 +1,5 @@
-from typing import List
 from math import ceil
+from typing import List
 
 
 def import_puzzle_data(data_path: str) -> List[str]:

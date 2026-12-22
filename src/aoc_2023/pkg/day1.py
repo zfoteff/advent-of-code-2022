@@ -1,8 +1,7 @@
 #!/usr/bin/env python
 
-from typing import List
-
 import re
+from typing import List
 
 digits = [
     ("one", "1"),

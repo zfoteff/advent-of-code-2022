@@ -192,7 +192,7 @@ if __name__ == "__main__":
         "--day",
         default=[],
         action="append",
-        help="Run suite from selected range of advent of code years"
+        help="Run suite from selected range of advent of code years",
     )
 
     ADVENT_OF_CODE_FUNCTIONS = {
@@ -215,6 +215,9 @@ if __name__ == "__main__":
             days = args.day
         else:
             print("Must enter a valid year to specify a specific date to run")
-        
+            sys.exit(1)
+
     for year in years:
         ADVENT_OF_CODE_FUNCTIONS[year]()
+
+    sys.exit(0)

@@ -1,6 +1,5 @@
-from typing import List, Tuple
-
 import re
+from typing import List, Tuple
 
 CUBE_SET = (12, 13, 14)
 

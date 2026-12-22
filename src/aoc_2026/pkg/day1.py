@@ -1,6 +1,6 @@
 from collections import defaultdict
-from typing import List
 from math import prod
+from typing import List
 
 
 def import_puzzle_data(data_path: str) -> List[int]:
@@ -24,7 +24,5 @@ def part_two(puzzle_data: List[int]) -> int:
     for datum in puzzle_data:
         result[datum] += 1
     return prod(
-        list(
-            dict(sorted(result.items(), key=lambda item: item[1])).keys()
-        )[0:3]
+        list(dict(sorted(result.items(), key=lambda item: item[1])).keys())[0:3]
     )

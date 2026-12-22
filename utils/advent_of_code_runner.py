@@ -1,5 +1,5 @@
-from typing import Callable
 from time import perf_counter
+from typing import Callable
 
 SPACER = "=" * 16
 
