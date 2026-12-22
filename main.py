@@ -154,7 +154,7 @@ def run_2025_tests():
 
 
 def run_2026_tests():
-    from src.aoc_2026.pkg import day1
+    from src.aoc_2026.pkg import day1, day2
 
     timed_advent_of_code_runner(
         "Day 1",
@@ -164,8 +164,17 @@ def run_2026_tests():
         day1.import_puzzle_data,
     )
 
+    timed_advent_of_code_runner(
+        "Day 2",
+        "src/aoc_2026/data/day-2-puzzle-data.txt",
+        day2.part_one,
+        day2.part_two,
+        day2.import_puzzle_data,
+    )
+
 
 if __name__ == "__main__":
+    import sys
     from argparse import ArgumentParser
 
     parser = ArgumentParser(
@@ -178,6 +187,13 @@ if __name__ == "__main__":
         action="append",
         help="Run suite from selected range of advent of code years",
     )
+    parser.add_argument(
+        "-d",
+        "--day",
+        default=[],
+        action="append",
+        help="Run suite from selected range of advent of code years"
+    )
 
     ADVENT_OF_CODE_FUNCTIONS = {
         "2022": run_2022_tests,
@@ -189,9 +205,16 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    if args.year == []:
-        for year in ADVENT_OF_CODE_FUNCTIONS.keys():
-            ADVENT_OF_CODE_FUNCTIONS[year]()
-    else:
-        for year in args.year:
-            ADVENT_OF_CODE_FUNCTIONS[year]()
+    years = list(ADVENT_OF_CODE_FUNCTIONS.keys())
+    days = None
+
+    if args.year != []:
+        years = args.year
+    if args.day != []:
+        if args.year != []:
+            days = args.day
+        else:
+            print("Must enter a valid year to specify a specific date to run")
+        
+    for year in years:
+        ADVENT_OF_CODE_FUNCTIONS[year]()
