@@ -153,6 +153,18 @@ def run_2025_tests():
     print(f"Completed AoC 2025 Runner in {elapsed_time*1000:.4f} ms")
 
 
+def run_2026_tests():
+    from src.aoc_2026.pkg import day1
+
+    timed_advent_of_code_runner(
+        "Day 1",
+        "src/aoc_2026/data/day-1-puzzle-data.txt",
+        day1.part_one,
+        day1.part_two,
+        day1.import_puzzle_data,
+    )
+
+
 if __name__ == "__main__":
     from argparse import ArgumentParser
 
@@ -172,6 +184,7 @@ if __name__ == "__main__":
         "2023": run_2023_tests,
         "2024": run_2024_tests,
         "2025": run_2025_tests,
+        "2026": run_2026_tests,
     }
 
     args = parser.parse_args()
