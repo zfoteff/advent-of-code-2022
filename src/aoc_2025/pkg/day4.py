@@ -8,6 +8,19 @@ def import_puzzle_data(data_path: str) -> List[List[str]]:
 
 def part_one(puzzle_input) -> int:
     print(puzzle_input)
+
+    for row in range(0, len(puzzle_input) - 1):
+        for column in range(0, len(row) - 1):
+            if (
+                (row == 0 and column == 0)
+                or (row == 0 and column == len(row) - 1)
+                or (row == len(puzzle_input) - 1 and column == 0)
+                or (row == len(puzzle_input) - 1 and column == len(row) - 1)
+            ):
+                continue
+
+            if 
+
     return 0
 
 
