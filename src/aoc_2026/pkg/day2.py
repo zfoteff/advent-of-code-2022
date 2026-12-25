@@ -1,3 +1,6 @@
+from collections import defaultdict
+
+
 def import_puzzle_data(data_path: str) -> list[str]:
     with open(data_path) as f:
         return [(datum.strip()) for datum in f.read()]
@@ -22,7 +25,9 @@ def walk_through_waypoints(
                 steps += len(waypoints)
             else:
                 steps += (
-                    len(waypoints) - (current_waypoint_idx + 1 ) + (next_waypoint_idx + 1)
+                    len(waypoints)
+                    - (current_waypoint_idx + 1)
+                    + (next_waypoint_idx + 1)
                     if current_waypoint_idx > next_waypoint_idx
                     else next_waypoint_idx - current_waypoint_idx
                 )
@@ -41,5 +46,16 @@ def part_one(puzzle_data: list[int]) -> int:
 
 
 def part_two(puzzle_data: list[int]) -> int:
-    max_distance_sorted_waypoints = puzzle_data
+    result = defaultdict(int)
+    for datum in puzzle_data:
+        result[datum] += 1
+
+    max_distance_sorted_waypoints = list(
+        ("r" * result["r"])
+        + ("v" * result["v"])
+        + ("b" * result["b"])
+        + ("g" * result["g"])
+        + ("o" * result["o"])
+    )
+
     return walk_through_waypoints(max_distance_sorted_waypoints)
